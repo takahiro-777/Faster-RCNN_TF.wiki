@@ -23,3 +23,17 @@ VGG16   #block5_conv3 (Convolution2D)     (None, 14, 14, 512)
 -> proposal_layer
 -> fully_connection  #box: (300, n_class*4)  confidence: (300, n_class)
 ```
+
+## 処理パフォーマンス
+```
+ローカルのmacbookのCPU環境では11~12sほどだった。
+https://soralab.space-ichikawa.com/2016/09/py-faster-rcnn-demo/
+上記記事の、GTX 960では0.3秒で動いたらしい。（VGG16部分をZFモデルに変えると0.1秒）
+
+GPU環境では悪くない、反面Raspberry Piなどのロースペックマシンで動かす際には若干
+厳しそう。そのため、
+・ロースペックのマシンで実行しなくてはならない
+・特定の問題だけ解ければ良いので、データセットの与え方が工夫できる
+場合においては、畳み込み部分を工夫するか、OpenCVなどである程度ヒューリスティックに
+解くかなどの選択肢などもあるのではないかと思われる。
+```
